@@ -1,0 +1,355 @@
+:root {
+  --vignette-hue: 210;
+  --vignette-intensity: 0;
+  --pin-solved: #22c55e;
+  --pin-pending: #f97316;
+  --ring-stroke: rgba(249, 115, 22, 0.75);
+  --ring-fill: rgba(249, 115, 22, 0.12);
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  overflow: hidden;
+}
+
+.app-shell {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  border-bottom: 1px solid #e5e7eb;
+  background: white;
+  z-index: 5;
+  flex-shrink: 0;
+}
+
+.app-header h1 {
+  font-size: 16px;
+  margin: 0;
+  flex: 1;
+  font-weight: 600;
+}
+
+.app-body {
+  flex: 1;
+  position: relative;
+  display: flex;
+  min-height: 0;
+}
+
+.map-container {
+  flex: 1;
+  height: 100%;
+  position: relative;
+}
+
+.build-panel {
+  width: 380px;
+  height: 100%;
+  border-left: 1px solid #e5e7eb;
+  background: white;
+  overflow-y: auto;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.build-panel-section {
+  padding: 16px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.build-panel-section h2 {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748b;
+  margin: 0 0 8px 0;
+}
+
+.clue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.clue-card {
+  padding: 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  background: #fafafa;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.clue-card-number {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--pin-pending);
+  color: white;
+  font-weight: 600;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.clue-card-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.clue-card-text {
+  font-size: 13px;
+  margin: 0 0 4px 0;
+  word-break: break-word;
+}
+
+.clue-card-meta {
+  font-size: 11px;
+  color: #64748b;
+}
+
+.clue-card-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.empty-state {
+  padding: 24px 16px;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 13px;
+  font-style: italic;
+}
+
+.placement-hint {
+  padding: 12px 16px;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-radius: 6px;
+  color: #9a3412;
+  font-size: 13px;
+  text-align: center;
+  margin: 12px 16px;
+}
+
+.clue-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.clue-editor label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.clue-editor textarea {
+  width: 100%;
+  min-height: 64px;
+  padding: 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  font: inherit;
+  box-sizing: border-box;
+  resize: vertical;
+}
+
+.clue-editor .slider-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.clue-editor .slider-row input[type="range"] {
+  flex: 1;
+}
+
+.clue-editor .slider-value {
+  min-width: 64px;
+  text-align: right;
+  font-size: 12px;
+  color: #64748b;
+  font-variant-numeric: tabular-nums;
+}
+
+.clue-editor .actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.play-banner {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  padding: 14px 20px;
+  max-width: 560px;
+  min-width: 360px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: center;
+  pointer-events: auto;
+}
+
+.play-banner-header {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #64748b;
+}
+
+.play-banner-text {
+  font-size: 16px;
+  font-weight: 500;
+  color: #0f172a;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.play-banner-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.progress-dots {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+}
+
+.progress-dots .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e2e8f0;
+  transition: background 200ms;
+}
+
+.progress-dots .dot.solved {
+  background: var(--pin-solved);
+}
+
+.progress-dots .dot.active {
+  background: var(--pin-pending);
+}
+
+.zoom-hint {
+  font-style: italic;
+  color: #f97316;
+}
+
+.vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 35%,
+    hsl(var(--vignette-hue, 210), 75%, 50%) 100%
+  );
+  opacity: var(--vignette-intensity, 0);
+  mix-blend-mode: multiply;
+  transition: opacity 220ms ease-out, background 400ms ease-out;
+}
+
+.victory-modal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  padding: 28px 32px;
+  min-width: 360px;
+  max-width: 440px;
+  z-index: 30;
+  text-align: center;
+}
+
+.victory-modal h2 {
+  margin: 0 0 4px 0;
+  font-size: 24px;
+}
+
+.victory-modal .subtitle {
+  color: #64748b;
+  font-size: 14px;
+  margin: 0 0 16px 0;
+}
+
+.victory-modal .total-time {
+  font-size: 36px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #22c55e;
+  margin: 16px 0;
+}
+
+.victory-modal .per-clue {
+  text-align: left;
+  margin: 16px 0;
+  border-top: 1px solid #f1f5f9;
+  padding-top: 16px;
+}
+
+.victory-modal .per-clue-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  font-size: 13px;
+}
+
+.victory-modal .per-clue-row .label {
+  color: #475569;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-right: 12px;
+}
+
+.victory-modal .per-clue-row .value {
+  font-variant-numeric: tabular-nums;
+  color: #0f172a;
+  font-weight: 500;
+}
+
+.map-placement-cursor .map-container {
+  cursor: crosshair;
+}
