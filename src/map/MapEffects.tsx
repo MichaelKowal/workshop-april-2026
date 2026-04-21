@@ -36,7 +36,18 @@ export function MapEffects() {
       const wgs = webMercatorUtils.webMercatorToGeographic(event.mapPoint) as Point;
       const loc = { lat: wgs.latitude!, lon: wgs.longitude! };
 
-      if (s.isPlacingClue) {
+      if (s.editingClueId && s.isPlacingClue) {
+        // Relocating an existing clue
+        const id = s.editingClueId;
+        store.set((prev) => ({
+          ...prev,
+          hunt: {
+            ...prev.hunt,
+            clues: prev.hunt.clues.map((c) => (c.id === id ? { ...c, location: loc } : c)),
+          },
+          isPlacingClue: false,
+        }));
+      } else if (s.isPlacingClue) {
         store.set((prev) => ({
           ...prev,
           pendingLocation: loc,
@@ -131,7 +142,8 @@ export function MapEffects() {
       const zoomShort = distance < clue.radiusMeters && view.zoom < clue.minZoom - ZOOM_FORGIVENESS;
       const effective = zoomShort ? Math.min(closeness, 0.55) : closeness;
 
-      const hue = 210 * (1 - effective);
+      // hue: 0 = red (hot/close), 210 = blue (cold/far)
+      const hue = 210 * effective;
       const intensity = 0.25 + 0.55 * effective;
 
       document.documentElement.style.setProperty("--vignette-hue", String(hue));

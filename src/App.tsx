@@ -17,15 +17,33 @@ export function App() {
   }, [state.hunt]);
 
   const setMode = (mode: "play" | "build") => {
-    store.set((s) => ({
-      ...s,
-      mode,
-      editingClueId: null,
-      pendingLocation: null,
-      pendingRadius: 80,
-      isPlacingClue: false,
-      victoryShown: false,
-    }));
+    store.set((s) => {
+      let hunt = s.hunt;
+      if (mode === "play") {
+        // Build mode may have added/deleted clues, leaving currentIndex stale.
+        // Snap it to the first unsolved clue (or past the end if all solved).
+        const firstUnsolved = hunt.clues.findIndex((c) => !c.solved);
+        const nextIndex = firstUnsolved === -1 ? hunt.clues.length : firstUnsolved;
+        const allSolved = firstUnsolved === -1;
+        hunt = {
+          ...hunt,
+          currentIndex: nextIndex,
+          // Restart the timer on every entry to Play, unless the hunt is already complete.
+          startedAt: allSolved ? hunt.startedAt : Date.now(),
+          completedAt: allSolved ? hunt.completedAt : undefined,
+        };
+      }
+      return {
+        ...s,
+        mode,
+        hunt,
+        editingClueId: null,
+        pendingLocation: null,
+        pendingRadius: 80,
+        isPlacingClue: false,
+        victoryShown: false,
+      };
+    });
   };
 
   const resetHunt = () => {
@@ -43,7 +61,7 @@ export function App() {
   };
 
   return (
-    <div className="app-shell">
+    <div className={`app-shell${state.isPlacingClue ? " map-placement-cursor" : ""}`}>
       <header className="app-header">
         <h1>Scavenger Hunt</h1>
         <CalciteSegmentedControl
